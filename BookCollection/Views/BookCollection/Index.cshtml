@@ -1,0 +1,48 @@
+﻿@model IEnumerable<BookCollection.Models.Book>
+@{
+    ViewData["Title"] = "Book Collection";
+}
+<h1>Book Collection</h1>
+
+<div class="mt-2">
+    <a asp-action="Create" class="btn btn-primary">Add New Book</a>
+</div>
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Author</th>
+            <th>Price</th>
+            <th>Published Date</th>
+            <th>Cover Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Description</td>
+                <td>@book.Author</td>
+                <td>@book.Price</td>
+                <td>@book.PublishedDate.ToShortDateString()</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(book.CoverImagePath))
+                    {
+                        <img src="@book.CoverImagePath" alt="@book.Title" style="width: 100px; height: auto;" />
+                    }
+                    else
+                    {
+                        <span>No Image</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-secondary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@book.Id" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
